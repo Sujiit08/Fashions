@@ -1,0 +1,6 @@
+{
+  "name": "Karuvati Fashions",
+  "description": "A modern and professional clothing e-commerce website featuring premium handlooms, elegant catalog filters, checkout order tracking, and an admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

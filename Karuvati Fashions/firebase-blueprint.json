@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile including role, details, saved addresses, and wishlist",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique user ID from Firebase Authentication"
+        },
+        "email": {
+          "type": "string",
+          "description": "Registered email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"],
+          "description": "User's privilege role"
+        },
+        "addresses": {
+          "type": "array",
+          "description": "Stored shipping addresses for checkout"
+        },
+        "wishlist": {
+          "type": "array",
+          "description": "Array of product IDs saved to wishlist"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A luxury clothing product offered on the store",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "images": {
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "sizes": {
+          "type": "array"
+        },
+        "colors": {
+          "type": "array"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewsCount": {
+          "type": "number"
+        },
+        "reviews": {
+          "type": "array"
+        },
+        "isNewArrival": {
+          "type": "boolean"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "price", "images", "category", "sizes", "colors", "stock", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "E-commerce order placed by a customer",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "customerEmail": {
+          "type": "string"
+        },
+        "customerName": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "description": "List of ordered items (productId, name, price, size, color, quantity, image)"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "shippingAddress": {
+          "type": "object"
+        },
+        "paymentMethod": {
+          "type": "string"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "completed", "failed"]
+        },
+        "trackingStatus": {
+          "type": "string",
+          "enum": ["pending", "processing", "shipped", "delivered"]
+        },
+        "couponCode": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "customerEmail", "customerName", "items", "totalAmount", "shippingAddress", "paymentMethod", "paymentStatus", "trackingStatus", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account documents mapped by auth UID"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "E-commerce products catalog mapped by product ID"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "E-commerce order history mapped by purchase ID"
+    }
+  }
+}
